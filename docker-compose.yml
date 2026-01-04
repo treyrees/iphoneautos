@@ -1,0 +1,12 @@
+version: '3.8'
+
+services:
+  wallpaper:
+    build: .
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./wallpapers:/app/wallpapers
+    restart: unless-stopped
+    environment:
+      - PYTHONUNBUFFERED=1
