@@ -2,6 +2,66 @@
 
 Automatically change your iPhone wallpaper every day from a collection of 100+ images.
 
+---
+
+## WSB Ticker Extractor
+
+Extract trending stock tickers from r/wallstreetbets daily discussion threads.
+
+### Quick Start
+
+```bash
+# Install dependencies
+pip install -r requirements.txt
+
+# Set up Reddit API credentials (get from https://www.reddit.com/prefs/apps)
+export REDDIT_CLIENT_ID='your_client_id'
+export REDDIT_CLIENT_SECRET='your_client_secret'
+
+# Run the extractor
+python wsb_ticker_extractor.py
+```
+
+### Usage
+
+```bash
+# Get top 15 trending tickers (default)
+python wsb_ticker_extractor.py
+
+# Get top 20 tickers
+python wsb_ticker_extractor.py --top 20
+
+# Output as JSON
+python wsb_ticker_extractor.py --json
+
+# Save results to file
+python wsb_ticker_extractor.py --output results.json
+
+# Process more comments for better accuracy
+python wsb_ticker_extractor.py --comments 1000
+
+# Force update the ticker validation list
+python wsb_ticker_extractor.py --update-tickers
+```
+
+### Features
+
+- Extracts tickers from WSB daily discussion threads
+- Validates against real NASDAQ/NYSE/AMEX ticker lists
+- Filters out false positives (common words that look like tickers)
+- Ranks by mention frequency
+- Caches ticker lists for 7 days
+- Supports `$TICKER` format and standalone uppercase mentions
+
+### Reddit API Setup
+
+1. Go to https://www.reddit.com/prefs/apps
+2. Click "create another app..."
+3. Select "script" as the type
+4. Note your `client_id` (under app name) and `client_secret`
+
+---
+
 ## Quick Start
 
 ### Step 1: Get Your Images
